@@ -50,6 +50,7 @@
 #![no_std]
 #![cfg_attr(feature = "f16", feature(f16))]
 #![cfg_attr(feature = "f128", feature(f128))]
+#![cfg_attr(feature = "simd", feature(portable_simd))]
 
 #[cfg(test)]
 extern crate std;
@@ -57,6 +58,8 @@ extern crate std;
 mod convert;
 mod dispatch;
 mod pow;
+#[cfg(feature = "simd")]
+pub mod simd;
 mod uf16;
 mod uf32;
 #[cfg(feature = "f128")]

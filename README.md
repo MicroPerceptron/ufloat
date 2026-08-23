@@ -186,7 +186,8 @@ output.
 | ------------ | ------- | ----------------------------------------------------------------------------------------------------------- |
 | `f16`        | No      | Uses nightly primitive `f16` for `Uf8` arithmetic dispatch. Requires nightly Rust.                          |
 | `f128`       | No      | Enables `Uf64`/`Uf64E11M52` and promotes its arithmetic through nightly primitive `f128`.                   |
-| `nightly`    | No      | Convenience feature enabling both `f16` and `f128`.                                                         |
+| `simd`       | No      | Enables nightly portable-SIMD bulk conversion and elementwise APIs for UF16/UF32.                            |
+| `nightly`    | No      | Convenience feature enabling `f16`, `f128`, and `simd`.                                                      |
 | `soft-float` | No      | Forces the software/LUT dispatch path where available. If combined with `f16`, `soft-float` wins for `Uf8`. |
 
 The default `Uf8` arithmetic path uses generated 256x256 lookup tables for
@@ -214,6 +215,24 @@ Each command benchmarks the dispatch path selected by that feature set. For
 example, `--features f16` measures the `Uf8` primitive-`f16` path, while the
 default command measures the generated LUT path.
 
+With nightly, `simd` adds allocation-free slice APIs that widen normal finite
+UF16 lanes to native F32 and UF32 lanes to native F64. The bulk operators keep
+the exact scalar result for every lane: blocks containing subnormals, NaNs,
+infinities, negative results, or an encoding round-carry fall back to the
+scalar conversion rather than changing the numeric contract.
+
+```rust
+use unsigned_float::{Uf16, simd};
+
+let packed = [Uf16::from_f32(0.75); 256];
+let mut linear = [0.0_f32; 256];
+simd::decode_uf16_to_f32(&packed, &mut linear).unwrap();
+
+let mut doubled = [Uf16::ZERO; 256];
+simd::add_uf16(&packed, &packed, &mut doubled).unwrap();
+assert_eq!(doubled[0].to_f32(), 1.5);
+```
+
 ## Status
 
 Implemented:
@@ -230,13 +249,14 @@ Implemented:
 - `Add`, `Sub`, `Mul`, and `Div`
 - raw-bit `Ord`/`PartialOrd`
 - generated UF8 arithmetic and exponentiation lookup tables
+- opt-in SIMD bulk conversion and arithmetic for UF16/UF32, with scalar-exact
+  edge-lane fallback
 - benchmarks across conversions, arithmetic, and ordering
 
 Still worth exploring:
 
 - native baseline benchmarks against `f32` and `f64`
 - configurable UF8 dispatch for direct LUT versus promote-to-native comparisons
-- SIMD bulk operations
 - more explicit NaN payload policy
 - broader property tests for all finite `Uf16` layout edge cases
 
