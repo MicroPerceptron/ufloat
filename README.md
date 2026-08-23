@@ -1,12 +1,18 @@
-# unsigned-float
+<p align="center">
+  <img src="assets/unsigned-float-lockup.png" alt="unsigned-float logo" width="820">
+</p>
 
-[![Crates.io](https://img.shields.io/crates/v/unsigned-float.svg)](https://crates.io/crates/unsigned-float)
-[![docs.rs](https://docs.rs/unsigned-float/badge.svg)](https://docs.rs/unsigned-float)
-[![CI](https://github.com/MicroPerceptron/ufloat/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MicroPerceptron/ufloat/actions/workflows/ci.yml)
-[![GitHub last commit](https://img.shields.io/github/last-commit/MicroPerceptron/ufloat.svg)](https://github.com/MicroPerceptron/ufloat/commits/main)
-[![GitHub license](https://img.shields.io/github/license/MicroPerceptron/ufloat.svg)](https://github.com/MicroPerceptron/ufloat/blob/main/LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/MicroPerceptron/ufloat.svg)](https://github.com/MicroPerceptron/ufloat/issues)
-[![no_std](https://img.shields.io/badge/no__std-supported-brightgreen.svg)](#no_std)
+<h1 align="center">unsigned-float</h1>
+
+<p align="center">
+  <a href="https://crates.io/crates/unsigned-float"><img src="https://img.shields.io/crates/v/unsigned-float.svg" alt="crates.io"></a>
+  <a href="https://docs.rs/unsigned-float"><img src="https://docs.rs/unsigned-float/badge.svg" alt="docs.rs"></a>
+  <a href="https://github.com/MicroPerceptron/ufloat/actions/workflows/ci.yml"><img src="https://github.com/MicroPerceptron/ufloat/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/MicroPerceptron/ufloat/commits/main"><img src="https://img.shields.io/github/last-commit/MicroPerceptron/ufloat.svg" alt="last commit"></a>
+  <a href="https://github.com/MicroPerceptron/ufloat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/MicroPerceptron/ufloat.svg" alt="license"></a>
+  <a href="https://github.com/MicroPerceptron/ufloat/issues"><img src="https://img.shields.io/github/issues/MicroPerceptron/ufloat.svg" alt="issues"></a>
+  <a href="#no_std"><img src="https://img.shields.io/badge/no__std-supported-brightgreen.svg" alt="no_std"></a>
+</p>
 
 Unsigned floating-point types for values that can never be negative.
 
