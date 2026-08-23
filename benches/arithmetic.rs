@@ -5,7 +5,12 @@ extern crate test;
 use test::{Bencher, black_box};
 #[cfg(feature = "f128")]
 use unsigned_float::Uf64;
+#[cfg(feature = "simd")]
+use unsigned_float::simd;
 use unsigned_float::{Pow1mUf, PowUf, Uf8, Uf8E5M3, Uf16, Uf16E6M10, Uf32};
+
+#[cfg(feature = "simd")]
+const SIMD_BULK_LEN: usize = 4_096;
 
 const F32_INPUTS: [f32; 16] = [
     0.0,
@@ -513,3 +518,85 @@ bench_pow1muf_f64!(f64_pow1muf_uf16_e6m10, UF16_E6M10_INPUTS);
 bench_pow1muf_f64!(f64_pow1muf_uf32, UF32_INPUTS);
 #[cfg(feature = "f128")]
 bench_pow1muf_f64!(f64_pow1muf_uf64, UF64_INPUTS);
+
+#[cfg(feature = "simd")]
+#[bench]
+fn scalar_bulk_uf16_decode(b: &mut Bencher) {
+    let source: [Uf16; SIMD_BULK_LEN] =
+        core::array::from_fn(|index| Uf16::from_bits(0x6800 | index as u16 & 0x07ff));
+    let mut output = [0.0_f32; SIMD_BULK_LEN];
+    b.iter(|| {
+        for (source, output) in source.iter().zip(&mut output) {
+            *output = black_box(*source).to_f32();
+        }
+        black_box(&output);
+    });
+}
+
+#[cfg(feature = "simd")]
+#[bench]
+fn simd_bulk_uf16_decode(b: &mut Bencher) {
+    let source: [Uf16; SIMD_BULK_LEN] =
+        core::array::from_fn(|index| Uf16::from_bits(0x6800 | index as u16 & 0x07ff));
+    let mut output = [0.0_f32; SIMD_BULK_LEN];
+    b.iter(|| {
+        simd::decode_uf16_to_f32(black_box(&source), &mut output).unwrap();
+        black_box(&output);
+    });
+}
+
+#[cfg(feature = "simd")]
+#[bench]
+fn scalar_bulk_uf16_add(b: &mut Bencher) {
+    let left: [Uf16; SIMD_BULK_LEN] =
+        core::array::from_fn(|index| Uf16::from_bits(0x6800 | index as u16 & 0x07ff));
+    let right: [Uf16; SIMD_BULK_LEN] =
+        core::array::from_fn(|index| Uf16::from_bits(0x7000 | index as u16 & 0x07ff));
+    let mut output = [Uf16::ZERO; SIMD_BULK_LEN];
+    b.iter(|| {
+        for ((left, right), output) in left.iter().zip(&right).zip(&mut output) {
+            *output = black_box(*left) + black_box(*right);
+        }
+        black_box(&output);
+    });
+}
+
+#[cfg(feature = "simd")]
+#[bench]
+fn simd_bulk_uf16_add(b: &mut Bencher) {
+    let left: [Uf16; SIMD_BULK_LEN] =
+        core::array::from_fn(|index| Uf16::from_bits(0x6800 | index as u16 & 0x07ff));
+    let right: [Uf16; SIMD_BULK_LEN] =
+        core::array::from_fn(|index| Uf16::from_bits(0x7000 | index as u16 & 0x07ff));
+    let mut output = [Uf16::ZERO; SIMD_BULK_LEN];
+    b.iter(|| {
+        simd::add_uf16(black_box(&left), black_box(&right), &mut output).unwrap();
+        black_box(&output);
+    });
+}
+
+#[cfg(feature = "simd")]
+#[bench]
+fn scalar_bulk_uf32_decode(b: &mut Bencher) {
+    let source: [Uf32; SIMD_BULK_LEN] =
+        core::array::from_fn(|index| Uf32::from_bits(0x7800_0000 | index as u32));
+    let mut output = [0.0_f64; SIMD_BULK_LEN];
+    b.iter(|| {
+        for (source, output) in source.iter().zip(&mut output) {
+            *output = black_box(*source).to_f64();
+        }
+        black_box(&output);
+    });
+}
+
+#[cfg(feature = "simd")]
+#[bench]
+fn simd_bulk_uf32_decode(b: &mut Bencher) {
+    let source: [Uf32; SIMD_BULK_LEN] =
+        core::array::from_fn(|index| Uf32::from_bits(0x7800_0000 | index as u32));
+    let mut output = [0.0_f64; SIMD_BULK_LEN];
+    b.iter(|| {
+        simd::decode_uf32_to_f64(black_box(&source), &mut output).unwrap();
+        black_box(&output);
+    });
+}

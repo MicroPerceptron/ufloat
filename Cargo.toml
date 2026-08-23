@@ -14,7 +14,8 @@ default = []
 soft-float = []
 f16 = []
 f128 = []
-nightly = ["f16", "f128"]
+simd = []
+nightly = ["f16", "f128", "simd"]
 
 [dependencies]
 libm = "0.2"
