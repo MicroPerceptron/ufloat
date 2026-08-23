@@ -227,13 +227,15 @@ RUSTDOCFLAGS='-D warnings' cargo +nightly doc --all-features --no-deps
 ```
 
 Releases are tag-driven: GitHub release tag `vX.Y.Z` must name the exact
-`Cargo.toml` version, resolve to the released commit, and be reachable from
-`main`. The release workflow repeats the extracted-package verification before
-publishing through crates.io Trusted Publishing: it exchanges the workflow's
-GitHub OIDC identity for a short-lived token rather than storing a long-lived
-crates.io credential in the repository. Before the first automated release,
-configure the crate's trusted publisher as GitHub owner `MicroPerceptron`,
-repository `ufloat`, and workflow filename `publish.yml`.
+`Cargo.toml` version, and its current target must still match the immutable
+commit SHA captured when that release was published; that commit must be
+reachable from `main`. The release workflow repeats the extracted-package
+verification before publishing through crates.io Trusted Publishing: it
+exchanges the workflow's GitHub OIDC identity for a short-lived token rather
+than storing a long-lived crates.io credential in the repository. Before the
+first automated release, configure the crate's trusted publisher as GitHub
+owner `MicroPerceptron`, repository `ufloat`, and workflow filename
+`publish.yml`.
 
 ## Benchmarks
 

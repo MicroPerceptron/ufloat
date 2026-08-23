@@ -26,12 +26,14 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Check out the released tag
+      # Pin checkout to the SHA captured by the release event. The tag name is
+      # mutable, so it is checked separately rather than used as the source.
+      - name: Check out the released commit
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           fetch-depth: 0
           persist-credentials: false
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ github.sha }}
 
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88 # stable
@@ -41,6 +43,7 @@ jobs:
       - name: Require a matching tag on the default branch
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RELEASE_SHA: ${{ github.sha }}
         run: bash ci/check-release.sh "${{ github.event.release.tag_name }}"
 
       - name: Verify the extracted publication archive
