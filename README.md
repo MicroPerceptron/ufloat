@@ -1,8 +1,9 @@
 <p align="center">
-  <img src="assets/unsigned-float-lockup.png" alt="unsigned-float logo" width="820">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/unsigned-float-lockup-dark.png">
+    <img src="assets/unsigned-float-lockup.png" alt="unsigned-float logo" width="820">
+  </picture>
 </p>
-
-<h1 align="center">unsigned-float</h1>
 
 <p align="center">
   <a href="https://crates.io/crates/unsigned-float"><img src="https://img.shields.io/crates/v/unsigned-float.svg" alt="crates.io"></a>
