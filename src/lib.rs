@@ -9,7 +9,7 @@
 //! concrete layouts [`Uf8E4M4`], [`Uf16E5M11`], and [`Uf32E8M24`]. Alternate
 //! layouts such as [`Uf8E5M3`] and [`Uf16E6M10`] are exported as distinct types
 //! so their range and precision tradeoffs stay explicit.
-//! With the `f128` feature enabled, [`Uf64`] is also available and promotes
+//! With the `f128` feature enabled, `Uf64` is also available and promotes
 //! through nightly primitive `f128`.
 //!
 //! # Conversions
