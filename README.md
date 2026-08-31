@@ -50,7 +50,7 @@ precision near 1.0 matters more; use E5M3/E6M10 when range matters more.
 
 ```toml
 [dependencies]
-unsigned-float = "0.2"
+unsigned-float = "0.3"
 ```
 
 ## Example
